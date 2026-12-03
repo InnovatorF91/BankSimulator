@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# ReportGenerator generated coverage reports
+**/CoverageReport/

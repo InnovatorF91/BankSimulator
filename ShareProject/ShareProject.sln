@@ -1,11 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35913.81 d17.13
+VisualStudioVersion = 17.13.35913.81
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShareProject", "ShareProject\ShareProject.csproj", "{21E9E277-A74A-48C2-89CD-891EB74F1F78}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServerProject", "..\ServerProject\ServerProject\ServerProject.csproj", "{27FF5586-748C-4552-A4B8-6D56CDD10060}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShareProject.Tests", "ShareProject.Tests\ShareProject.Tests.csproj", "{E0340743-14C2-44C8-B082-3F6F6AD36393}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServerProject.Tests", "..\ServerProject\ServerProject.Tests\ServerProject.Tests.csproj", "{72B87F99-7302-4BDD-8C3D-FF9022883D24}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +25,14 @@ Global
 		{27FF5586-748C-4552-A4B8-6D56CDD10060}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{27FF5586-748C-4552-A4B8-6D56CDD10060}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{27FF5586-748C-4552-A4B8-6D56CDD10060}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E0340743-14C2-44C8-B082-3F6F6AD36393}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0340743-14C2-44C8-B082-3F6F6AD36393}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0340743-14C2-44C8-B082-3F6F6AD36393}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E0340743-14C2-44C8-B082-3F6F6AD36393}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72B87F99-7302-4BDD-8C3D-FF9022883D24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72B87F99-7302-4BDD-8C3D-FF9022883D24}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72B87F99-7302-4BDD-8C3D-FF9022883D24}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72B87F99-7302-4BDD-8C3D-FF9022883D24}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
