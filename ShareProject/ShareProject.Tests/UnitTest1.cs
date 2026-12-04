@@ -1,3 +1,4 @@
+using Moq;
 using ShareProject.Common;
 
 namespace ShareProject.Tests
@@ -16,6 +17,24 @@ namespace ShareProject.Tests
 
 			// Assert
 			Assert.True(result);
+		}
+
+		[Fact]
+		public void Compare_ReturnsConfiguredValue()
+		{
+			// Arrange
+			var mock = new Mock<IComparer<int>>();
+
+			mock.Setup(x => x.Compare(1, 2))
+				.Returns(-1);
+
+			// Act
+			var actual = mock.Object.Compare(1, 2);
+
+			// Assert
+			Assert.Equal(-1, actual);
+
+			mock.Verify(x => x.Compare(1, 2), Times.Once());
 		}
 	}
 }
