@@ -1,7 +1,10 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	public class RegisterCustomerResultDto : DtoBase
 	{
+		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; set; } // 客戶ID
 
 		public static RegisterCustomerResultDto SuccessDto(int customerId)

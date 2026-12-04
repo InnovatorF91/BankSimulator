@@ -1,4 +1,5 @@
 ﻿using ShareProject.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ShareProject.Response
 {
@@ -7,8 +8,10 @@ namespace ShareProject.Response
 	/// </summary>
 	public class BlockCardResponse : BaseResponse
 	{
+		[ExcludeFromCodeCoverage]
 		public long CardId { get; set; }
 
+		[ExcludeFromCodeCoverage]
 		public CardStatus Status { get; set; }
 	}
 }

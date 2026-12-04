@@ -1,15 +1,19 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	public class GetAccountOperationLogsResultDto : DtoBase
 	{
 		/// <summary>
 		/// 账户ID
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public long AccountId { get; set; }
 
 		/// <summary>
 		/// 账户操作日志列表
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public List<AccountOperationLogDto> Logs { get; set; } = new();
 
 		/// <summary>

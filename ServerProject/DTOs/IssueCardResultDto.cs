@@ -1,4 +1,6 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 發行卡片結果資料傳輸物件
@@ -8,6 +10,7 @@
 		/// <summary>
 		/// 卡片資料
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public CardDto Card { get; set; } = new();
 
 		public static IssueCardResultDto SuccessDto(CardDto card)

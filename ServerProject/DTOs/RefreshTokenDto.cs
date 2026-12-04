@@ -1,4 +1,6 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 刷新令牌資料傳輸物件 (DTO)
@@ -8,11 +10,13 @@
 		/// <summary>
 		/// 令牌ID（主键，数据库生成）
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public string RefreshToken { get; set; } = string.Empty;
 
 		/// <summary>
 		/// 访问令牌（JWT），成功时返回，失败时为空字符串
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public string AccessToken { get; set; } = string.Empty;
 
 		/// <summary>

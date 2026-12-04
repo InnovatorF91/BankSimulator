@@ -1,4 +1,5 @@
 ﻿using ShareProject.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ServerProject.DTOs
 {
@@ -10,26 +11,31 @@ namespace ServerProject.DTOs
 		/// <summary>
 		/// 账户ID
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public long AccountId { get; set; }
 
 		/// <summary>
 		/// 账户余额
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public decimal Balance { get; set; }
 
 		/// <summary>
 		/// 货币类型
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public CurrencyCode Currency { get; set; }
 
 		/// <summary>
 		/// 账户状态
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public AccountStatus Status { get; set; }
 
 		/// <summary>
 		/// 最后更新时间
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public DateTime UpdateDate { get; set; }
 
 		/// <summary>

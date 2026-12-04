@@ -1,4 +1,6 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 開始雙因素認證結果資料傳輸物件 (DTO)
@@ -8,16 +10,19 @@
 		/// <summary>
 		/// 密鑰
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public string? Secret { get; set; }
 
 		/// <summary>
 		/// 過期時間
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public DateTime? ExpiresAt { get; set; }
 
 		/// <summary>
 		/// otpauth URI
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public string? OtpauthUri { get; set; }
 
 		/// <summary>

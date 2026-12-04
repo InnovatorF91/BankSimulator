@@ -1,6 +1,7 @@
 ﻿using ServerProject.Common;
 using ServerProject.Entities;
 using ServerProject.Repositories;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ServerProject.Services
 {
@@ -134,16 +135,19 @@ namespace ServerProject.Services
 		/// <summary>
 		/// 客户ID
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; init; }
 
 		/// <summary>
 		/// 会话ID
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public Guid SessionId { get; init; }
 
 		/// <summary>
 		/// 是否为管理员。
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public bool IsAdmin { get; init; }
 	}
 }

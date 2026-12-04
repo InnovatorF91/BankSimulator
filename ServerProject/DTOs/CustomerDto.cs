@@ -1,4 +1,5 @@
 ﻿using ShareProject.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ServerProject.DTOs
 {
@@ -7,20 +8,49 @@ namespace ServerProject.DTOs
 	/// </summary>
 	public class CustomerDto : DtoBase
 	{
+		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; set; } // 客戶ID
+
+		[ExcludeFromCodeCoverage]
 		public string Name { get; set; } = string.Empty; // 客戶名稱
+
+		[ExcludeFromCodeCoverage]
 		public Gender? Gender { get; set; } // 性別
+
+		[ExcludeFromCodeCoverage]
 		public DateTime BirthDate { get; set; } // 出生日期
+
+		[ExcludeFromCodeCoverage]
 		public IDType? IDType { get; set; } // 身份證明類型
+
+		[ExcludeFromCodeCoverage]
 		public string? IDNumber { get; set; } = string.Empty; // 身份證號碼
+
+		[ExcludeFromCodeCoverage]
 		public string? Address { get; set; } = string.Empty; // 地址
+
+		[ExcludeFromCodeCoverage]
 		public string? Phone { get; set; } = string.Empty; // 電話號碼
+
+		[ExcludeFromCodeCoverage]
 		public string? Email { get; set; } = string.Empty; // 電子郵件
+
+		[ExcludeFromCodeCoverage]
 		public KYCStatus? KYCStatus { get; set; } // KYC狀態
+
+		[ExcludeFromCodeCoverage]
 		public DateTime? CreatedAt { get; set; } // 創建時間
+
+		[ExcludeFromCodeCoverage]
 		public DateTime? UpdateAt { get; set; } // 更新日期
+
+		[ExcludeFromCodeCoverage]
 		public DateTime? DeletedAt { get; set; } // 刪除日期
+
+		[ExcludeFromCodeCoverage]
 		public bool IsDeleted { get; set; } // 是否已刪除
+
+		[ExcludeFromCodeCoverage]
 		public string? DeletedReason { get; set; } = string.Empty; // 刪除原因
 
 		/// <summary>

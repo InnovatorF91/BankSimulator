@@ -1,10 +1,13 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 獲取我的卡片結果資料傳輸物件
 	/// </summary>
 	public class GetMyCardsResultDto : DtoBase
 	{
+		[ExcludeFromCodeCoverage]
 		public List<CardDto> Cards { get; set; } = new();
 
 		public static GetMyCardsResultDto SuccessDto(List<CardDto> cards)

@@ -1,6 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using ShareProject.Common;
 using System.ComponentModel.DataAnnotations;
-using ShareProject.Common;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ServerProject.Entities
 {
@@ -12,32 +13,46 @@ namespace ServerProject.Entities
         [Key]
         [Column("card_id")]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public long CardId { get; set; } // 卡片ID
+		[ExcludeFromCodeCoverage]
+		public long CardId { get; set; } // 卡片ID
         [Column("account_id")]
-        public long AccountId { get; set; } // 帳戶ID
+		[ExcludeFromCodeCoverage]
+		public long AccountId { get; set; } // 帳戶ID
         [Column("card_number")]
-        public string CardNumber { get; set; } = string.Empty; // 卡號
+		[ExcludeFromCodeCoverage]
+		public string CardNumber { get; set; } = string.Empty; // 卡號
         [Column("expiry_year")]
-        public short ExpiryYear { get; set; } // 到期年份
+		[ExcludeFromCodeCoverage]
+		public short ExpiryYear { get; set; } // 到期年份
         [Column("expiry_month")]
-        public short ExpiryMonth { get; set; } // 到期月份
+		[ExcludeFromCodeCoverage]
+		public short ExpiryMonth { get; set; } // 到期月份
         [Column("pin_hash")]
-        public string PINHash { get; set; } = string.Empty; // PIN碼哈希
+		[ExcludeFromCodeCoverage]
+		public string PINHash { get; set; } = string.Empty; // PIN碼哈希
         [Column("pin_fail_count")]
-        public short PINFailCount { get; set; } // PIN碼失敗次數
+		[ExcludeFromCodeCoverage]
+		public short PINFailCount { get; set; } // PIN碼失敗次數
         [Column("pin_locked_until")]
-        public DateTime? PINLockedUntil { get; set; } // PIN碼鎖定到期時間
+		[ExcludeFromCodeCoverage]
+		public DateTime? PINLockedUntil { get; set; } // PIN碼鎖定到期時間
         [Column("card_type")]
-        public CardType CardType { get; set; } // 卡片類型
+		[ExcludeFromCodeCoverage]
+		public CardType CardType { get; set; } // 卡片類型
         [Column("card_status")]
-        public CardStatus Status { get; set; } // 卡片狀態
+		[ExcludeFromCodeCoverage]
+		public CardStatus Status { get; set; } // 卡片狀態
         [Column("deactivated_at")]
-        public DateTime? DeactivatedAt { get; set; } // 卡片停用時間（如果有的話）
+		[ExcludeFromCodeCoverage]
+		public DateTime? DeactivatedAt { get; set; } // 卡片停用時間（如果有的話）
         [Column("replaced_by")]
-        public long? ReplacedBy { get; set; } // 被替換的卡片ID（如果有的話）
+		[ExcludeFromCodeCoverage]
+		public long? ReplacedBy { get; set; } // 被替換的卡片ID（如果有的話）
         [Column("create_at")]
-        public DateTime CreatedAt { get; set; } // 卡片創建時間
+		[ExcludeFromCodeCoverage]
+		public DateTime CreatedAt { get; set; } // 卡片創建時間
         [Column("update_at")]
+		[ExcludeFromCodeCoverage]
 		public DateTime UpdatedAt { get; set; } // 卡片更新時間
 	}
 }

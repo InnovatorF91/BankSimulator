@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ServerProject.Common
 {
@@ -22,6 +23,7 @@ namespace ServerProject.Common
 		/// <summary>
 		/// 是否使用交易
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public bool UseTransaction { get; }
 
 		/// <summary>

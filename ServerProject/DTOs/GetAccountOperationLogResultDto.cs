@@ -1,10 +1,13 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	public class GetAccountOperationLogResultDto : DtoBase
 	{
 		/// <summary>
 		/// 操作日志DTO
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public AccountOperationLogDto? Log { get; set; }
 
 		/// <summary>

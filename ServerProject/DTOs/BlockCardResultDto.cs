@@ -1,4 +1,5 @@
 ﻿using ShareProject.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ServerProject.DTOs
 {
@@ -10,11 +11,13 @@ namespace ServerProject.DTOs
 		/// <summary>
 		/// 卡片ID
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public long CardId { get; set; }
 
 		/// <summary>
 		/// 卡片狀態
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public CardStatus Status { get; set; }
 
 		public static BlockCardResultDto SuccessDto(long cardId, CardStatus status)

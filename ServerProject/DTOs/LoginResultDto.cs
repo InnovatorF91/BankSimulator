@@ -1,4 +1,6 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 登录结果数据传输对象 (DTO)
@@ -6,15 +8,19 @@
 	public class LoginResultDto : DtoBase
 	{
 		/// <summary>是否需要进行二步验证</summary>
+		[ExcludeFromCodeCoverage]
 		public bool NeedTwoFactor { get; set; }
 
 		/// <summary>Session 登录时返回的 SessionId（给前端存 Cookie 或 Header 用）</summary>
+		[ExcludeFromCodeCoverage]
 		public Guid? SessionId { get; set; }
 
 		/// <summary>JWT 登录时返回的 AccessToken</summary>
+		[ExcludeFromCodeCoverage]
 		public string? AccessToken { get; set; }
 
 		/// <summary>JWT 登录时返回的 RefreshToken（明文，给前端保存）</summary>
+		[ExcludeFromCodeCoverage]
 		public string? RefreshToken { get; set; }
 
 		/// <summary>

@@ -1,4 +1,5 @@
 ﻿using ShareProject.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ShareProject.Response
 {
@@ -7,10 +8,15 @@ namespace ShareProject.Response
 	/// </summary>
 	public class GetMyAccountBalanceResponse : BaseResponse
 	{
+		[ExcludeFromCodeCoverage]
 		public long AccountId { get; set; }
+		[ExcludeFromCodeCoverage]
 		public decimal Balance { get; set; }
+		[ExcludeFromCodeCoverage]
 		public CurrencyCode Currency { get; set; }
+		[ExcludeFromCodeCoverage]
 		public AccountStatus Status { get; set; }
+		[ExcludeFromCodeCoverage]
 		public DateTime UpdateDate { get; set; }
 	}
 }

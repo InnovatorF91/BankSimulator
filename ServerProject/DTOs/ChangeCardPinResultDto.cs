@@ -1,4 +1,6 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 修改卡片PIN的结果Dto
@@ -8,6 +10,7 @@
 		/// <summary>
 		/// 卡片ID
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public long CardId { get; set; }
 
 		public static ChangeCardPinResultDto SuccessDto(long cardId)

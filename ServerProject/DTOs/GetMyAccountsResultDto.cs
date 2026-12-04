@@ -1,7 +1,10 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	public class GetMyAccountsResultDto : DtoBase
 	{
+		[ExcludeFromCodeCoverage]
 		public List<AccountDto> Accounts { get; set; } = new();
 
 		public static GetMyAccountsResultDto SuccessDto(List<AccountDto> accounts)

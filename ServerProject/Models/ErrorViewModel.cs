@@ -1,8 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace ServerProject.Models
 {
     public class ErrorViewModel
     {
-        public string? RequestId { get; set; }
+		[ExcludeFromCodeCoverage]
+		public string? RequestId { get; set; }
 
         public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
     }

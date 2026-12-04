@@ -1,20 +1,25 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	public abstract class DtoBase
 	{
 		/// <summary>
 		/// 用例是否成功
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public bool Success { get; protected set; }
 
 		/// <summary>
 		/// 业务结果码（0 = 成功，其它为失败）
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public int Code { get; protected set; }
 
 		/// <summary>
 		/// 给 Controller / 日志用的消息
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public string? Message { get; protected set; }
 
 		/// <summary>

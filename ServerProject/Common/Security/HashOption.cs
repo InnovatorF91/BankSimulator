@@ -1,15 +1,26 @@
-﻿namespace ServerProject.Common
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.Common
 {
     /// <summary>
     /// 哈希選項類，用於配置哈希算法的參數
     /// </summary>
     public class HashOption
     {
-        public string Algorithm { get; set; } = "SHA256"; // 哈希算法，默認為SHA256
-        public int Iterations { get; set; } = 10000; // 哈希迭代次數，默認為10000
-        public int MemorySize { get; set; } = 65536; // 哈希內存大小，默認為65536字節
-        public int Parallelism { get; set; } = 1; // 哈希並行度，默認為1
-        public int SaltByte { get; set; } = 16; // 隨機鹽的字節數，默認為16字節
+		[ExcludeFromCodeCoverage]
+		public string Algorithm { get; set; } = "SHA256"; // 哈希算法，默認為SHA256
+
+		[ExcludeFromCodeCoverage]
+		public int Iterations { get; set; } = 10000; // 哈希迭代次數，默認為10000
+
+		[ExcludeFromCodeCoverage]
+		public int MemorySize { get; set; } = 65536; // 哈希內存大小，默認為65536字節
+
+		[ExcludeFromCodeCoverage]
+		public int Parallelism { get; set; } = 1; // 哈希並行度，默認為1
+
+		[ExcludeFromCodeCoverage]
+		public int SaltByte { get; set; } = 16; // 隨機鹽的字節數，默認為16字節
     }
 
     /// <summary>

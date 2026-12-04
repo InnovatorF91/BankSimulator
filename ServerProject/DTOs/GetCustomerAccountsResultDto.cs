@@ -1,4 +1,6 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 客戶帳戶查詢結果的 DTO 類別
@@ -8,11 +10,13 @@
 		/// <summary>
 		/// 客戶ID
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; set; }
 
 		/// <summary>
 		/// 客戶的帳戶列表
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public List<AccountDto> Accounts { get; set; } = new();
 
 		/// <summary>

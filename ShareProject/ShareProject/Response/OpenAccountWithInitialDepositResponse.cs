@@ -1,4 +1,5 @@
 ﻿using ShareProject.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ShareProject.Response
 {
@@ -7,9 +8,13 @@ namespace ShareProject.Response
 	/// </summary>
 	public class OpenAccountWithInitialDepositResponse : OpenAccountResponse
 	{
+		[ExcludeFromCodeCoverage]
 		public long InitialDepositTransactionId { get; set; }
+		[ExcludeFromCodeCoverage]
 		public decimal InitialDepositAmount { get; set; }
+		[ExcludeFromCodeCoverage]
 		public TransactionStatus TransactionStatus { get; set; }
+		[ExcludeFromCodeCoverage]
 		public DateTime TransactionTime { get; set; }
 	}
 }

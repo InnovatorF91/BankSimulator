@@ -1,4 +1,6 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 当前用户交易记录查询结果Dto
@@ -8,6 +10,7 @@
 		/// <summary>
 		/// 交易记录集合
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public List<TransactionRecordDto> Transactions { get; set; } = new();
 
 		/// <summary>

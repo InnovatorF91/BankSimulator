@@ -1,12 +1,16 @@
-﻿namespace ServerProject.DTOs
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.DTOs
 {
 	/// <summary>
 	/// 卡片替換結果 DTO
 	/// </summary>
 	public class ReplaceCardResultDto : DtoBase
 	{
+		[ExcludeFromCodeCoverage]
 		public long OldCardId { get; set; }
 
+		[ExcludeFromCodeCoverage]
 		public CardDto Card { get; set; } = new();
 
 		public static ReplaceCardResultDto SuccessDto(
