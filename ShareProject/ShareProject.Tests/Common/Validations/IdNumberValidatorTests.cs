@@ -734,5 +734,20 @@ namespace ShareProject.Tests.Common.Validations
 			// Assert
 			Assert.False(result);
 		}
+
+		// UT-SP-IDNUM-048
+		[Fact]
+		public void IsValid_IdCardWithFullwidthDigitAndMatchingChecksum_ReturnsFalse()
+		{
+			// Arrange
+			IDType idType = IDType.IDCard;
+			string? idNumber = "０00000199001010013";
+
+			// Act
+			bool result = IdNumberValidator.IsValid(idType, idNumber);
+
+			// Assert
+			Assert.False(result);
+		}
 	}
 }

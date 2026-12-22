@@ -36,9 +36,6 @@ namespace ShareProject.Common
 		/// <returns>如果號碼有效，則返回 true；否則返回 false</returns>
 		private static bool IsValidDriverLicense(string idNumber)
 		{
-			if (string.IsNullOrWhiteSpace(idNumber))
-				return false;
-
 			// UT-SP-IDNUM-046 修改结果，排除其它情况，比如全角数字。
 			// UT-SP-IDNUM-044 修改结果，不允许残留换行符。
 			return Regex.IsMatch(idNumber, @"^[0-9]{12}\z");
@@ -51,9 +48,6 @@ namespace ShareProject.Common
 		/// <returns>如果號碼有效，則返回 true；否則返回 false</returns>
 		private static bool IsValidResidenceCard(string idNumber)
 		{
-			if (string.IsNullOrWhiteSpace(idNumber))
-				return false;
-
 			// UT-SP-IDNUM-045 修改结果，不允许匹配全角数字。
 			// UT-SP-IDNUM-043 修改结果，不允许残留换行符。
 			return Regex.IsMatch(idNumber, @"^[A-Z]{2}[0-9]{8}\z");
@@ -66,9 +60,6 @@ namespace ShareProject.Common
 		/// <returns>如果號碼有效，則返回 true；否則返回 false</returns>
 		private static bool IsValidPassport(string idNumber)
 		{
-			if (string.IsNullOrWhiteSpace(idNumber))
-				return false;
-
 			// UT-SP-IDNUM-042 修改结果，不允许残留换行符。
 			return Regex.IsMatch(idNumber, @"^[A-Z0-9]{6,9}\z");
 		}
@@ -80,13 +71,11 @@ namespace ShareProject.Common
 		/// <returns>如果號碼有效，則返回 true；否則返回 false</returns>
 		private static bool IsValidIdCard(string idNumber)
 		{
-			if (string.IsNullOrWhiteSpace(idNumber))
-				return false;
-
 			idNumber = idNumber.ToUpper();
 
 			// UT-SP-IDNUM-041修改结果，不允许残留换行符。
-			if (!Regex.IsMatch(idNumber, @"^\d{17}[\dX]\z"))
+			// UT-SP-IDNUM-048修改结果，不允许匹配全角数字。
+			if (!Regex.IsMatch(idNumber, @"^[0-9]{17}[0-9X]\z"))
 				return false;
 
 			// 验证生日
