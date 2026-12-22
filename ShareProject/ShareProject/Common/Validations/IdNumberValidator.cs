@@ -39,7 +39,9 @@ namespace ShareProject.Common
 			if (string.IsNullOrWhiteSpace(idNumber))
 				return false;
 
-			return Regex.IsMatch(idNumber, @"^\d{12}$");
+			// UT-SP-IDNUM-046 修改结果，排除其它情况，比如全角数字。
+			// UT-SP-IDNUM-044 修改结果，不允许残留换行符。
+			return Regex.IsMatch(idNumber, @"^[0-9]{12}\z");
 		}
 
 		/// <summary>
@@ -52,7 +54,9 @@ namespace ShareProject.Common
 			if (string.IsNullOrWhiteSpace(idNumber))
 				return false;
 
-			return Regex.IsMatch(idNumber, @"^[A-Z]{2}\d{8}$");
+			// UT-SP-IDNUM-045 修改结果，不允许匹配全角数字。
+			// UT-SP-IDNUM-043 修改结果，不允许残留换行符。
+			return Regex.IsMatch(idNumber, @"^[A-Z]{2}[0-9]{8}\z");
 		}
 
 		/// <summary>
@@ -65,7 +69,8 @@ namespace ShareProject.Common
 			if (string.IsNullOrWhiteSpace(idNumber))
 				return false;
 
-			return Regex.IsMatch(idNumber, @"^[A-Z0-9]{6,9}$");
+			// UT-SP-IDNUM-042 修改结果，不允许残留换行符。
+			return Regex.IsMatch(idNumber, @"^[A-Z0-9]{6,9}\z");
 		}
 
 		/// <summary>
@@ -80,7 +85,8 @@ namespace ShareProject.Common
 
 			idNumber = idNumber.ToUpper();
 
-			if (!Regex.IsMatch(idNumber, @"^\d{17}[\dX]$"))
+			// UT-SP-IDNUM-041修改结果，不允许残留换行符。
+			if (!Regex.IsMatch(idNumber, @"^\d{17}[\dX]\z"))
 				return false;
 
 			// 验证生日
