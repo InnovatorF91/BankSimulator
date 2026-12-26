@@ -2,9 +2,9 @@
 
 namespace ShareProject.Request
 {
+	[ExcludeFromCodeCoverage]
 	public class LogoutRequest
 	{
-		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; set; } // 客戶ID
 	}
 }

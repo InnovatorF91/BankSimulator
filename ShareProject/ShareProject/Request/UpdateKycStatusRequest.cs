@@ -3,11 +3,10 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace ShareProject.Request
 {
+	[ExcludeFromCodeCoverage]
 	public class UpdateKycStatusRequest
 	{
-		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; set; }
-		[ExcludeFromCodeCoverage]
 		public KYCStatus KycStatus { get; set; }
 	}
 }

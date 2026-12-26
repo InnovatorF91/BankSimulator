@@ -2,9 +2,9 @@
 
 namespace ShareProject.Request
 {
+	[ExcludeFromCodeCoverage]
 	public class BeginEnableTwoFactorRequest
 	{
-		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; set; }
 	}
 }

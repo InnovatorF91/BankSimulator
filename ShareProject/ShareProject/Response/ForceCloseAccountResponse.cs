@@ -3,15 +3,12 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace ShareProject.Response
 {
+	[ExcludeFromCodeCoverage]
 	public class ForceCloseAccountResponse : BaseResponse
 	{
-		[ExcludeFromCodeCoverage]
 		public long AccountId { get; set; }
-		[ExcludeFromCodeCoverage]
 		public AccountStatus Status { get; set; }
-		[ExcludeFromCodeCoverage]
 		public DateTime CloseDate { get; set; }
-		[ExcludeFromCodeCoverage]
 		public DateTime UpdateDate { get; set; }
 	}
 }

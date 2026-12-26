@@ -2,13 +2,11 @@
 
 namespace ShareProject.Request
 {
+	[ExcludeFromCodeCoverage]
 	public class UpdateIdentityDocumentRequest
 	{
-		[ExcludeFromCodeCoverage]
 		public int CustomerId { get; set; }
-		[ExcludeFromCodeCoverage]
 		public short NewIdType { get; set; }
-		[ExcludeFromCodeCoverage]
 		public string NewIdNumber { get; set; } = string.Empty;
 	}
 }

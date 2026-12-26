@@ -2,9 +2,9 @@
 
 namespace ShareProject.Request
 {
+	[ExcludeFromCodeCoverage]
 	public class RefreshTokenRequest
 	{
-		[ExcludeFromCodeCoverage]
 		public string RefreshToken { get; set; } = string.Empty;
 	}
 }

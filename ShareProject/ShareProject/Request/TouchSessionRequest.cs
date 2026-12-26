@@ -2,9 +2,9 @@
 
 namespace ShareProject.Request
 {
+	[ExcludeFromCodeCoverage]
 	public class TouchSessionRequest
 	{
-		[ExcludeFromCodeCoverage]
 		public Guid SessionId { get; set; }
 	}
 }
