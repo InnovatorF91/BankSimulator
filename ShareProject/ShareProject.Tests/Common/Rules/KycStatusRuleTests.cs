@@ -1,6 +1,6 @@
 ﻿using ShareProject.Common;
 
-namespace ShareProject.Tests
+namespace ShareProject.Tests.Common.Rules
 {
 	public class KycStatusRuleTests
 	{
