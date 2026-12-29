@@ -1,14 +1,13 @@
-﻿namespace ServerProject.Common
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace ServerProject.Common
 {
 	/// <summary>
 	/// 會話選項配置
 	/// </summary>
+	[ExcludeFromCodeCoverage]
 	public class SessionOption : ISessionOption
 	{
-		public SessionOption()
-		{
-		}
-
 		/// <summary>
 		/// 絕對存活時間
 		/// </summary>
