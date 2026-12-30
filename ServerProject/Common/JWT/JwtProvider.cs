@@ -1,4 +1,5 @@
 ﻿using Microsoft.IdentityModel.Tokens;
+using System.Diagnostics.CodeAnalysis;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -14,7 +15,7 @@ namespace ServerProject.Common
 		/// <summary>
 		/// 密鑰
 		/// </summary>
-		private readonly string _secret = string.Empty;
+		private readonly string _secret;
 
 		/// <summary>
 		/// 加密服務
@@ -42,16 +43,19 @@ namespace ServerProject.Common
 		/// <summary>
 		/// 訪問令牌有效期
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public TimeSpan AccessTokenLifetime => TimeSpan.FromMinutes(30);
 
 		/// <summary>
 		/// 刷新令牌有效期
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public TimeSpan RefreshTokenLifetime => TimeSpan.FromDays(14);
 
 		/// <summary>
 		/// 重置密碼令牌有效期
 		/// </summary>
+		[ExcludeFromCodeCoverage]
 		public TimeSpan PasswordResetTokenLifetime => TimeSpan.FromMinutes(30);
 
 		/// <summary>
