@@ -1,10 +1,12 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using ServerProject.Models;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ServerProject.Controllers
 {
-    public class HomeController : Controller
+	[ExcludeFromCodeCoverage]
+	public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
 
