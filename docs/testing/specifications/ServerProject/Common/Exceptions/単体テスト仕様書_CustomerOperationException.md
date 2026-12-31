@@ -6,11 +6,11 @@
 | ドキュメント名 | 単体テスト仕様書（CustomerOperationException） |
 | 対象プロジェクト | ServerProject |
 | 対象モジュール | CustomerOperationException |
-| バージョン | Ver.1.0 |
+| バージョン | Ver.1.1 |
 | 作成日 | 2026/12/30 |
 | ステータス | 確定 |
 | 参照方針書 | 単体テスト方針書 Ver.0.4 |
-| 設計基準コミット | fda61532ce9d2eae7452dfd2cc3a54da9068dce0 |
+| 設計基準コミット | 7172556999d87bae793573108fbfe2319daecbf7 ＋ SVB-02 ローカル改修（ビルド・UT 合格確認済み、Git 登録未確認） |
 
 ## 改訂履歴
 
@@ -18,10 +18,11 @@
 |---|---|---|
 | Ver.0.1 | 2026/12/30 | 初版作成 |
 | Ver.1.0 | 2026/12/30 | テスト設計レビュー了承、テストコードとの対応及び実施結果確認により確定 |
+| Ver.1.1 | 2026/12/31 | SVB-02 対応の新コンストラクタ、UT-SV-CUSTEX-003、回帰結果及び再測定により改訂・確定 |
 
 ## 1. 目的
 
-指定された業務エラーコード及びメッセージを保持し、内部例外が設定されていない例外オブジェクトを生成することを確認する。
+指定された業務エラーコード及びメッセージを保持し、既存コンストラクタでは内部例外が null、新コンストラクタでは指定された内部例外を同一参照で保持することを確認する。
 
 本書は「単体テスト方針書」に従って作成する。例外の生成は正常系として扱い、業務処理の異常発生条件とは区別する。
 
@@ -33,10 +34,11 @@
 |---|---|---|---|---|
 | 1 | `ServerProject.Common.CustomerOperationException` | `CustomerOperationException(CustomerErrorCode errorCode, string message)` | CustomerNotFound による例外生成 | UT-SV-CUSTEX-001 |
 | 2 | `ServerProject.Common.CustomerOperationException` | `CustomerOperationException(CustomerErrorCode errorCode, string message)` | DuplicateCustomer による例外生成 | UT-SV-CUSTEX-002 |
+| 3 | `ServerProject.Common.CustomerOperationException` | `CustomerOperationException(CustomerErrorCode errorCode, string message, Exception innerException)` | エラーコード・メッセージ・内部例外保持 | UT-SV-CUSTEX-003 |
 
 対象ソース：`ServerProject/Common/Exceptions/CustomerOperationException.cs`。
 
-設計基準コミット上の対象ソースの現行実装を仕様根拠とする。
+設計基準コミット及び SVB-02 の交付改修コードを仕様根拠とする。既存2引数コンストラクタを維持し、新3引数コンストラクタを追加。Git 登録は次回 Review で確認する。
 
 ### 2.2 テスト対象外及び別途検証対象
 
@@ -44,7 +46,7 @@
 |---|---|---|---|---|
 | 1 | .NET 標準 Exception の内部処理 | 本プロジェクト独自の処理ではない。 | 8.3.5 | 公開プロパティによる引渡し結果を本書で確認する。 |
 | 2 | 例外の発生条件、捕捉・変換、ログ及びトランザクション制御 | 例外を使用する側の責務である。 | 6.3、8.3.5 | 該当 Controller / Service / Repository 等の異常系 UT にて確認する。 |
-| 3 | null メッセージ、空文字等の個別入力検証 | 独自の入力検証ロジック及び当該入力を保証する明示的な契約がない。 | 7、8.3.5 | 必要な業務上の入力制約は利用側の UT で確認する。 |
+| 3 | null メッセージ、空文字、null 内部例外等の個別入力検証 | 独自の入力検証ロジック及び当該入力を保証する明示的な契約がない。 | 7、8.3.5 | 必要な業務上の入力制約は利用側の UT で確認する。 |
 | 4 | ErrorCode の自動 Getter | 既存の ExcludeFromCodeCoverage 属性により測定対象外。独自のアクセス処理なし。 | 8.3.1、8.3.5 | コンストラクタの設定結果を ErrorCode で確認する。 |
 | 5 | Enum 定義自体及び未定義列挙値 | 列挙型定義は独立 UT 対象外。未定義値に対する独自判定・契約なし。 | 8.3.9 | 定義済みの異なる2値を用いて保持を確認する。 |
 
@@ -72,8 +74,9 @@
 |---|---|---|---|---|---|
 | UT-SV-CUSTEX-001 | CustomerOperationException | コンストラクタ | 正常系（例外オブジェクト生成） | CustomerNotFound による例外生成 | Constructor_CustomerNotFound_PreservesErrorCodeAndMessage |
 | UT-SV-CUSTEX-002 | CustomerOperationException | コンストラクタ | 正常系（例外オブジェクト生成） | DuplicateCustomer による例外生成 | Constructor_DuplicateCustomer_PreservesErrorCodeAndMessage |
+| UT-SV-CUSTEX-003 | CustomerOperationException | コンストラクタ（3引数） | 正常系（内部例外保持） | DuplicateCustomer、Message、InnerException 同一参照 | Constructor_InnerExceptionProvided_PreservesErrorCodeMessageAndInnerException |
 
-合計：2件（正常系2件）。
+合計：3件（正常系3件、既存2件＋追加1件）。
 
 ### 4.1 テストケースの管理方法
 
@@ -160,6 +163,44 @@
 
 全ての確認項目が期待結果を満たす場合に合格とする。
 
+### 5.3 UT-SV-CUSTEX-003：内部例外を指定した例外生成
+
+| 項目 | 内容 |
+|---|---|
+| テスト対象クラス | `ServerProject.Common.CustomerOperationException` |
+| テスト対象メソッド | `CustomerOperationException(CustomerErrorCode errorCode, string message, Exception innerException)` |
+| テスト観点 | 正常系（内部例外保持） |
+| 検証目的・仕様根拠 | SVB-02：指定エラーコード・メッセージを維持し、内部例外を同一インスタンスとして保有する。 |
+| 対応テストコード | `Common/Exceptions/CustomerOperationExceptionTests.cs` / `CustomerOperationExceptionTests` / `Constructor_InnerExceptionProvided_PreservesErrorCodeMessageAndInnerException` |
+
+#### Arrange：事前条件・入力値
+
+| 項目 | 設定値・条件 |
+|---|---|
+| 事前条件・初期状態 | 新規インスタンスを生成する。 |
+| 入力値 | `errorCode = CustomerErrorCode.DuplicateCustomer`、`message = "Duplicate customer."`、`innerException = new InvalidOperationException("Original database failure.")` |
+| その他 | 該当なし |
+
+#### Arrange：モック設定
+
+| 依存先 | 対象メソッド・引数条件 | 戻り値・例外・動作 |
+|---|---|---|
+| 該当なし | 該当なし | 該当なし |
+
+#### Act：実行内容
+
+`var exception = new CustomerOperationException(errorCode, message, innerException);` を実行する。
+
+#### Assert：期待結果・確認項目
+
+| No. | 確認項目 | 期待結果 | 確認方法 |
+|---|---|---|---|
+| 1 | エラーコード | `CustomerErrorCode.DuplicateCustomer` | `Assert.Equal(errorCode, exception.ErrorCode)` |
+| 2 | メッセージ | `"Duplicate customer."` | `Assert.Equal(message, exception.Message)` |
+| 3 | 内部例外 | 入力と同一参照 | `Assert.Same(innerException, exception.InnerException)` |
+
+全ての確認項目が期待結果を満たす場合に合格とする。
+
 ## 6. カバレッジ確認方針
 
 | 項目 | 内容 |
@@ -170,6 +211,8 @@
 | 本モジュール固有の留意事項 | 既存の ErrorCode アクセサ除外を維持し、コンストラクタ内の代入処理を測定する。 |
 
 測定対象行数、分岐数及び達成判定は実測によって確認する。目標未達箇所、個別除外の理由及び代替検証方法はカバレッジ報告書に記録する。カバレッジ値のみを目的とした製品コード変更や合理的理由のない除外は行わない。
+
+2026/12/31 再測定：8/8行（100%）、0/0分岐（N/A）。既存 ErrorCode Getter 除外を維持し、新規除外なし。Evidence：EV-SV-SERVICEBASE-001（20261231-201225-a14a8c9c）。
 
 ## 7. 仕様書レビュー及び確定条件
 
@@ -183,6 +226,8 @@
 - [x] 単体テスト方針書との整合性が確認されている。
 
 2026/12/30 にテスト設計レビューを了承し、テストケース ID、対応テストコード及びテスト実施結果との対応を確認した。本クラスの 2件は全件合格し、Exceptions 全14件及び全121件の回帰テストは合格（失敗0件、スキップ0件）。統合 HTML にて本クラスの行カバレッジ 4/4（100%）、分岐 0/0（N/A）を確認した。エビデンス ID：EV-SV-EXC-001、測定実行 ID：20261230-201718-1f6bd963。テスト結果画像とカバレッジ測定が同一の実行であることは未確定であり、UT工程完了時に正式実行コミットを一括確認予定。
+
+2026/12/31 SVB-02 に伴う追加ケース003及び既存001・002が全3件合格。Exceptions 全15件、全348件回帰合格（失敗・スキップ0）。行8/8（100%）、分岐0/0（N/A）。Evidence：EV-SV-SERVICEBASE-001（20261231-201225-a14a8c9c）、提供 ZIP・ローカル配置確認済み、Git 登録待ち。既存仕様・追加テストの期待値と合格結果を確認し Ver.1.1 として確定する。正式実行 SHA と測定・テスト同一実行性は未確認。
 
 レビュー項目は未確認の場合は [ ]、確認済みの場合は [x] として管理する。仕様書確定後の変更は改訂履歴に反映し、必要なレビュー及び再テストを行う。
 

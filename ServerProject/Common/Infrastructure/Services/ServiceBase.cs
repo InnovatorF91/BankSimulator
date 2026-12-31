@@ -14,8 +14,10 @@ namespace ServerProject.Common
 
 		public ServiceBase(IConnectionFactory connectionFactory, ILogger rollbackLogger)
 		{
-			_connectionFactory = connectionFactory;
-			_rollbackLogger = rollbackLogger;
+			_connectionFactory = connectionFactory
+				?? throw new ArgumentNullException(nameof(connectionFactory));
+			_rollbackLogger = rollbackLogger
+				?? throw new ArgumentNullException(nameof(rollbackLogger));
 		}
 
 		protected virtual Task<IDataAccess> CreateConnectionAsync(bool transaction = false)
@@ -54,7 +56,7 @@ namespace ServerProject.Common
 			}
 			finally
 			{
-				da?.Dispose();
+				TryDispose(da, operationName);
 			}
 		}
 
@@ -111,7 +113,8 @@ namespace ServerProject.Common
 
 				throw new CustomerOperationException(
 					CustomerErrorCode.DuplicateCustomer,
-					"The phone number or email address is already registered.");
+					"The phone number or email address is already registered.",
+					ex);
 			}
 			catch (DbException ex)
 			{
@@ -138,7 +141,7 @@ namespace ServerProject.Common
 			}
 			finally
 			{
-				da?.Dispose();
+				TryDispose(da, operationName);
 			}
 		}
 
@@ -169,12 +172,44 @@ namespace ServerProject.Common
 			{
 				da.Rollback();
 			}
-			catch
+			catch (Exception ex)
 			{
-				// 避免回滚异常覆盖原始异常。
-				_rollbackLogger.LogError(
-					"Database transaction rollback failed. Operation={Operation}",
-					operationName);
+				try
+				{
+					_rollbackLogger.LogError(
+						ex,
+						"Database transaction rollback failed. Operation={Operation}",
+						operationName);
+				}
+				catch (Exception)
+				{
+					// 日志异常不得覆盖原始异常。
+				}
+			}
+		}
+
+		/// <summary>
+		/// 尝试释放数据访问资源，保留原始处理结果或异常。
+		/// </summary>
+		private void TryDispose(IDataAccess? da, string operationName)
+		{
+			try
+			{
+				da?.Dispose();
+			}
+			catch (Exception ex)
+			{
+				try
+				{
+					_rollbackLogger.LogError(
+						ex,
+						"Database access disposal failed. Operation={Operation}",
+						operationName);
+				}
+				catch (Exception)
+				{
+					// 日志异常不得覆盖原始处理结果或异常。
+				}
 			}
 		}
 	}

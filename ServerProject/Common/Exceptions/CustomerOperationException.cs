@@ -14,5 +14,13 @@ namespace ServerProject.Common
 		{
 			ErrorCode = errorCode;
 		}
+
+		public CustomerOperationException(
+			CustomerErrorCode errorCode,
+			string message,
+			Exception innerException) : base(message, innerException)
+		{
+			ErrorCode = errorCode;
+		}
 	}
 }
