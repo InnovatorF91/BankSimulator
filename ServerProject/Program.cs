@@ -27,7 +27,7 @@ namespace ServerProject
 					{
 						Success = false,
 						Code = (int)CommonErrorCode.InvalidRequest,
-						Message ="The request body or one or more fields are invalid."
+						Message = "The request body or one or more fields are invalid."
 					};
 					return new BadRequestObjectResult(response);
 				};
@@ -38,9 +38,11 @@ namespace ServerProject
 			builder.Services.AddScoped<IDataAccess>(sp =>
 			{
 				var factory = sp.GetRequiredService<IConnectionFactory>();
+				var logger = sp.GetRequiredService<ILogger<DataAccess>>();
 
 				return new DataAccess(
 					factory.GetConnection(),
+					logger,
 					useTransaction: false);
 			});
 			builder.Services.AddSingleton<ITimeProvider, SystemClock>();
@@ -49,7 +51,7 @@ namespace ServerProject
 			builder.Services.AddSingleton<ISessionOption, SessionOption>();
 			builder.Services.AddSingleton<ITwoFactorOption, TwoFactorOption>();
 			builder.Services.AddSingleton<IPasswordValidator, PasswordValidator>();
-			builder.Services.AddSingleton<ICardNumberGenerator,CardNumberGenerator>();
+			builder.Services.AddSingleton<ICardNumberGenerator, CardNumberGenerator>();
 			builder.Services.AddSingleton<IJwtProvider>(services =>
 			{
 				var configuration = services.GetRequiredService<IConfiguration>();

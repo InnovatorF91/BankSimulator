@@ -24,6 +24,7 @@ namespace ServerProject.Common
 
 			IDataAccess da = new DataAccess(
 				conn,
+				_rollbackLogger,
 				useTransaction: transaction);
 
 			return Task.FromResult(da);
@@ -36,7 +37,7 @@ namespace ServerProject.Common
 			Func<IDataAccess, Task<T>> action,
 			string operationName = "DB operation")
 		{
-			IDataAccess? da= null; // 初始化為 null，避免編譯器警告
+			IDataAccess? da = null; // 初始化為 null，避免編譯器警告
 			try
 			{
 				da = await CreateConnectionAsync(transaction: false);
@@ -87,7 +88,7 @@ namespace ServerProject.Common
 					ex);
 			}
 			catch (PostgresException ex)
-			    when (ex.SqlState == PostgresErrorCodes.UniqueViolation && ex.ConstraintName == "uk_card_number")
+				when (ex.SqlState == PostgresErrorCodes.UniqueViolation && ex.ConstraintName == "uk_card_number")
 			{
 				if (da != null)
 				{
@@ -99,7 +100,7 @@ namespace ServerProject.Common
 					ex);
 			}
 			catch (PostgresException ex)
-			    when (ex.SqlState == PostgresErrorCodes.UniqueViolation 
+				when (ex.SqlState == PostgresErrorCodes.UniqueViolation
 				&& ex.TableName == "Customers"
 				&& (ex.ConstraintName is "uk_email" or "uk_phone"))
 			{
