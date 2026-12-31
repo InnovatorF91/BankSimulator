@@ -1,4 +1,5 @@
 using Dapper;
+using MailKit.Net.Smtp;
 using Microsoft.AspNetCore.Mvc;
 using ServerProject.Common;
 using ServerProject.Middlewares;
@@ -68,8 +69,15 @@ namespace ServerProject
 					services.GetRequiredService<ITimeProvider>());
 			});
 
+			// SMTP 配置
 			builder.Services.Configure<SmtpOption>(
 				builder.Configuration.GetSection("SmtpOption"));
+
+			// SMTP 客户端工厂
+			builder.Services.AddSingleton<Func<ISmtpClient>>(
+				_ => () => new SmtpClient());
+
+			// 电子邮件发送服务
 			builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
 
 			// 2) Domain Repositories
