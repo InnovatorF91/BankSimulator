@@ -21,8 +21,8 @@ namespace ServerProject.DTOs
 		public long AccountId { get; set; }
 
 		/// <summary>
-		/// 余额变化
-		/// 取款时为负数
+		/// 取款金额，必须为正数。
+		/// 账户余额执行扣减。
 		/// </summary>
 		[ExcludeFromCodeCoverage]
 		public decimal AmountDelta { get; set; }
