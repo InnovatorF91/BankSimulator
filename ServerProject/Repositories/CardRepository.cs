@@ -33,7 +33,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -51,7 +51,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -65,7 +65,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -77,7 +77,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -91,7 +91,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -103,7 +103,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -120,7 +120,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -140,7 +140,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -154,7 +154,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -166,7 +166,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -181,7 +181,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -198,7 +198,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -214,7 +214,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -237,7 +237,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -253,7 +253,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -271,7 +271,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -285,7 +285,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -297,7 +297,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 
 		}
@@ -315,7 +315,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -343,7 +343,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 	}
