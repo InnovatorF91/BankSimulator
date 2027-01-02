@@ -371,6 +371,57 @@ namespace ServerProject.Tests.Common.Infrastructure.Repositories
 			}
 		}
 
+		// UT-SV-REPOBASE-015
+		[Fact]
+		public void TryWriteLog_ActionSucceeds_InvokesOnceWithoutException()
+		{
+			// Arrange
+			var mock = CreateDataAccessMock();
+			var sut = new TestRepository(mock.Object);
+
+			var callCount = 0;
+			Action writeLog = () => callCount++;
+
+			// Act
+			var actual = Record.Exception(() =>
+				sut.TryWriteLogForTest(writeLog));
+
+			// Assert
+			Assert.Equal(1, callCount);
+			Assert.Null(actual);
+
+			mock.VerifyNoOtherCalls();
+		}
+
+		// UT-SV-REPOBASE-016
+		[Fact]
+		public void TryWriteLog_ActionThrows_SuppressesExceptionWithoutRetry()
+		{
+			// Arrange
+			var mock = CreateDataAccessMock();
+			var sut = new TestRepository(mock.Object);
+
+			var callCount = 0;
+			var expectedException = new InvalidOperationException(
+				"Simulated log failure.");
+
+			Action writeLog = () =>
+			{
+				callCount++;
+				throw expectedException;
+			};
+
+			// Act
+			var actual = Record.Exception(() =>
+				sut.TryWriteLogForTest(writeLog));
+
+			// Assert
+			Assert.Equal(1, callCount);
+			Assert.Null(actual);
+
+			mock.VerifyNoOtherCalls();
+		}
+
 		private static Mock<IDataAccess> CreateDataAccessMock()
 		{
 			return new Mock<IDataAccess>(MockBehavior.Strict);
@@ -388,6 +439,11 @@ namespace ServerProject.Tests.Common.Infrastructure.Repositories
 			public string LoadSqlForTest(string key)
 			{
 				return LoadSql(key);
+			}
+
+			public void TryWriteLogForTest(Action writeLog)
+			{
+				TryWriteLog(writeLog);
 			}
 		}
 

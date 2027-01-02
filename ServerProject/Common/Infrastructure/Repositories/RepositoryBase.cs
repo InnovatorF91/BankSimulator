@@ -63,6 +63,22 @@ namespace ServerProject.Common
 		}
 
 		/// <summary>
+		/// 安全執行日誌輸出，避免日誌例外影響業務處理結果。
+		/// </summary>
+		/// <param name="writeLog">需要執行的日誌輸出處理</param>
+		protected static void TryWriteLog(Action writeLog)
+		{
+			try
+			{
+				writeLog();
+			}
+			catch (Exception)
+			{
+				// 日志异常不得影响业务结果或覆盖原始异常。
+			}
+		}
+
+		/// <summary>
 		/// 解析 SQL 文件路径
 		/// </summary>
 		/// <param name="key">SQL 键，格式为 "Folder.FileName" </param>

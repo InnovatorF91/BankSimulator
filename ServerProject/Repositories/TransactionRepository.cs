@@ -62,10 +62,10 @@ namespace ServerProject.Repositories
 			try
 			{
 				var sql = LoadSql("Transaction.InsertTransaction");
-				var transacionId = await _dataAccess.DbConnection.ExecuteScalarAsync<long>(sql, transaction, _dataAccess.DbTransaction);
+				var transactionId = await _dataAccess.DbConnection.ExecuteScalarAsync<long>(sql, transaction, _dataAccess.DbTransaction);
 
-				outcome = transacionId > 0 ? LogOutcome.Completed : LogOutcome.Failed;
-				return transacionId;
+				outcome = transactionId > 0 ? LogOutcome.Completed : LogOutcome.Failed;
+				return transactionId;
 			}
 			finally
 			{
