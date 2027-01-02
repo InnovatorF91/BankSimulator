@@ -2,6 +2,7 @@
 using ServerProject.Common;
 using ServerProject.Entities;
 using ShareProject.Common;
+using System.Data;
 using System.Diagnostics;
 
 namespace ServerProject.Repositories
@@ -31,19 +32,19 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
 				var sql = LoadSql("Customer.GetCustomerById");
-				var customer = await _dataAccess.DbConnection.QuerySingleOrDefaultAsync<CustomerEntity>(sql, new { CustomerId = id }, _dataAccess.DbTransaction);
+				var customer = await _dataAccess.DbConnection.QuerySingleOrDefaultAsync<CustomerEntity>(sql, new { Id = id }, _dataAccess.DbTransaction);
 
 				outcome = LogOutcome.Completed;
 				return customer;
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -57,7 +58,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -69,7 +70,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -83,7 +84,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -95,7 +96,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -109,7 +110,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -121,7 +122,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -137,7 +138,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -149,7 +150,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -162,24 +163,44 @@ namespace ServerProject.Repositories
 		/// <param name="birthDate">出生日期</param>
 		/// <param name="updatedAt">更新時間</param>
 		/// <returns>更新結果數量</returns>
-		public async Task<int> UpdateBasicProfile(int customerId, string name, short? gender, DateOnly birthDate, DateTime updatedAt)
+		public async Task<int> UpdateBasicProfile(int customerId,string name,short? gender,DateOnly birthDate,DateTime updatedAt)
 		{
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
 				var sql = LoadSql("Customer.UpdateBasicProfile");
-				var count = await _dataAccess.DbConnection.ExecuteAsync(sql, new { CustomerId = customerId, Name = name, Gender = gender, BirthDate = birthDate, UpdateAt = updatedAt }, _dataAccess.DbTransaction);
 
-				outcome = count == 1 ? LogOutcome.Completed : LogOutcome.Failed;
+				var parameters = new DynamicParameters();
+				parameters.Add("CustomerId", customerId);
+				parameters.Add("Name", name);
+				parameters.Add("Gender", gender);
+				parameters.Add(
+					"BirthDate",
+					birthDate.ToDateTime(TimeOnly.MinValue),
+					DbType.Date);
+				parameters.Add("UpdateAt", updatedAt);
+
+				var count = await _dataAccess.DbConnection.ExecuteAsync(
+					sql,
+					parameters,
+					_dataAccess.DbTransaction);
+
+				outcome = count == 1
+					? LogOutcome.Completed
+					: LogOutcome.Failed;
+
 				return count;
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(
+					outcome,
+					stopwatch.ElapsedMilliseconds,
+					level: LogLevel.Debug));
 			}
 		}
 
@@ -196,7 +217,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -208,7 +229,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -226,7 +247,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -238,7 +259,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -255,7 +276,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -267,7 +288,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 
@@ -281,7 +302,7 @@ namespace ServerProject.Repositories
 			var stopwatch = Stopwatch.StartNew();
 			var outcome = LogOutcome.Failed;
 
-			_logger.LogStart(level: LogLevel.Debug);
+			TryWriteLog(() => _logger.LogStart(level: LogLevel.Debug));
 
 			try
 			{
@@ -297,7 +318,7 @@ namespace ServerProject.Repositories
 			}
 			finally
 			{
-				_logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug);
+				TryWriteLog(() => _logger.LogEnd(outcome, stopwatch.ElapsedMilliseconds, level: LogLevel.Debug));
 			}
 		}
 	}
@@ -363,7 +384,7 @@ namespace ServerProject.Repositories
 		/// <param name="customerId">客戶ID</param>
 		/// <param name="status">客戶KYC狀態</param>
 		/// <param name="updateAt">更新時間</param>
-		/// <returns>true:更新成功/false:更新失敗</returns>
+		/// <returns>受影响的行数。</returns>
 		Task<int> UpdateCustomerKycStatus(int customerId, KYCStatus status, DateTime updateAt);
 
 		/// <summary>

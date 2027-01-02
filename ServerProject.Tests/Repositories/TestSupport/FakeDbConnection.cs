@@ -11,9 +11,7 @@ namespace ServerProject.Tests.Repositories.TestSupport
 		NonQuery
 	}
 
-	internal sealed record FakeDbParameterSnapshot(
-		string Name,
-		object? Value);
+	internal sealed record FakeDbParameterSnapshot(string Name,object? Value,DbType DbType);
 
 	internal sealed record FakeDbExecution(
 		FakeDbOperation Operation,
@@ -122,7 +120,8 @@ namespace ServerProject.Tests.Repositories.TestSupport
 				.Cast<DbParameter>()
 				.Select(parameter => new FakeDbParameterSnapshot(
 					parameter.ParameterName,
-					parameter.Value))
+	                parameter.Value,
+	                parameter.DbType))
 				.ToArray();
 
 			_executions.Add(new FakeDbExecution(
